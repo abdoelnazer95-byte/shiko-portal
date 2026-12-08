@@ -1,0 +1,1084 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Shiko Academy</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#AD1731">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Shiko Academy">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23AD1731'/%3E%3Cpath d='M12 3L5 6.5V12C5 16 8 19.6 12 20.8C16 19.6 19 16 19 12V6.5L12 3Z' stroke='white' stroke-width='1.4' fill='none' stroke-linejoin='round'/%3E%3Cpath d='M9 12.3L11 14.3L15 10' stroke='white' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23AD1731'/%3E%3Cpath d='M12 3L5 6.5V12C5 16 8 19.6 12 20.8C16 19.6 19 16 19 12V6.5L12 3Z' stroke='white' stroke-width='1.4' fill='none' stroke-linejoin='round'/%3E%3Cpath d='M9 12.3L11 14.3L15 10' stroke='white' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* الألوان مستوحاة من الحزام الأسود والأحمر وحصيرة التدريب (التاتامي) */
+  :root {
+    --bg: #F6F4EF;
+    --surface: #FFFFFF;
+    --surface-2: #EFEBE3;
+    --fg: #1B1A18;
+    --muted: #6E6A61;
+    --accent: #AD1731;
+    --accent-ink: #FFFFFF;
+    --gold: #A9792C;
+    --border: #E2DED3;
+    --ok: #2E7D4F;
+    --ok-bg: #E7F4EC;
+    --err: #B3261E;
+    --err-bg: #FBEAE9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141311; --surface: #1D1B18; --surface-2: #26231F;
+      --fg: #F3F1EA; --muted: #A8A298; --accent: #E23A52; --accent-ink: #1B1210;
+      --gold: #D6AD5C; --border: #332F29; --ok: #6FCF97; --ok-bg: #1C2B21;
+      --err: #F2897F; --err-bg: #2E1A18; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141311; --surface: #1D1B18; --surface-2: #26231F;
+    --fg: #F3F1EA; --muted: #A8A298; --accent: #E23A52; --accent-ink: #1B1210;
+    --gold: #D6AD5C; --border: #332F29; --ok: #6FCF97; --ok-bg: #1C2B21;
+    --err: #F2897F; --err-bg: #2E1A18; color-scheme: dark;
+  }
+
+  html, body { direction: rtl; height: 100%; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font-family: 'Tajawal', 'Segoe UI', sans-serif;
+    min-height: 100%; display: flex; flex-direction: column; align-items: center;
+    padding-block: 28px 48px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  h1, h2, h3, .brand-name { font-family: 'Cairo', 'Segoe UI', sans-serif; text-wrap: balance; }
+
+  .wrap { width: 100%; max-width: 460px; }
+
+  .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+  .belt-badge {
+    width: 52px; height: 52px; border-radius: 15px;
+    background: linear-gradient(145deg, var(--accent), #7C0F21);
+    display: flex; align-items: center; justify-content: center; flex: none;
+    box-shadow: 0 2px 0 rgba(0,0,0,.15) inset;
+  }
+  .belt-badge svg { width: 34px; height: 34px; }
+  .brand-name { font-size: 20px; font-weight: 800; margin: 0; letter-spacing: .2px; }
+  .brand-sub { font-size: 12.5px; color: var(--muted); margin: 2px 0 0; }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+    padding: 20px; box-shadow: 0 1px 2px rgba(0,0,0,.04);
+  }
+
+  .tabs {
+    display: flex; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
+    padding: 4px; margin-bottom: 18px; scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    appearance: none; border: none; background: transparent; flex: none; white-space: nowrap;
+    font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 12.5px;
+    color: var(--muted); padding: 10px 13px; border-radius: 9px; cursor: pointer;
+    transition: background .15s ease, color .15s ease;
+  }
+  .tab-btn[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); }
+
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+  .field input, .field select {
+    width: 100%; font: inherit; font-size: 14.5px; color: var(--fg);
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+    padding: 11px 12px; min-width: 0;
+  }
+  .field input:focus, .field select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .seg-opt { position: relative; }
+  .seg-opt input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .seg-opt span {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    border: 1px solid var(--border); border-radius: 10px; padding: 11px 6px;
+    font-weight: 700; font-size: 14px; background: var(--surface-2);
+  }
+  .seg-opt input:checked + span {
+    border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--surface-2)); color: var(--accent);
+  }
+
+  button.submit {
+    width: 100%; appearance: none; border: none; background: var(--accent); color: var(--accent-ink);
+    font-family: 'Cairo', sans-serif; font-weight: 800; font-size: 15px;
+    padding: 13px; border-radius: 12px; cursor: pointer; margin-top: 6px;
+  }
+  button.submit:disabled { opacity: .6; cursor: default; }
+  button.submit.secondary { background: var(--surface-2); color: var(--fg); border: 1px solid var(--border); }
+
+  .note {
+    display: flex; gap: 10px; align-items: flex-start; border-radius: 12px; padding: 12px 13px;
+    font-size: 13px; line-height: 1.6; margin-top: 14px;
+  }
+  .note.ok { background: var(--ok-bg); color: var(--ok); }
+  .note.err { background: var(--err-bg); color: var(--err); }
+  .note[hidden] { display: none; }
+
+  .setup { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px; }
+  .setup p { font-size: 13.5px; color: var(--muted); line-height: 1.7; margin: 0 0 14px; }
+  .link-btn {
+    background: none; border: none; color: var(--muted); font-size: 12px; text-decoration: underline;
+    cursor: pointer; padding: 0; margin-top: 10px; font-family: 'Tajawal', sans-serif;
+  }
+
+  .subtabs { display: flex; gap: 6px; margin-bottom: 16px; }
+  .subtab-btn {
+    flex: 1; appearance: none; border: 1px solid var(--border); background: var(--surface-2);
+    color: var(--muted); font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 12.5px;
+    padding: 9px 4px; border-radius: 9px; cursor: pointer;
+  }
+  .subtab-btn[aria-selected="true"] { background: var(--gold); border-color: var(--gold); color: #1B1210; }
+
+  .filters { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+  .chip {
+    appearance: none; border: 1px solid var(--border); background: var(--surface-2); color: var(--muted);
+    font-family: 'Tajawal', sans-serif; font-size: 12.5px; font-weight: 700;
+    padding: 7px 13px; border-radius: 999px; cursor: pointer;
+  }
+  .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+  .bc-list { display: flex; flex-direction: column; gap: 10px; }
+  .bc-card { border: 1px solid var(--border); border-radius: 13px; padding: 13px 14px; background: var(--surface-2); }
+  .bc-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .bc-name { font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 14.5px; }
+  .bc-academy { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .bc-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .badge {
+    font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+    background: var(--surface); border: 1px solid var(--border); color: var(--muted); white-space: nowrap;
+  }
+  .badge.warn { color: var(--err); background: var(--err-bg); border-color: transparent; }
+  .badge.good { color: var(--ok); background: var(--ok-bg); border-color: transparent; }
+  .bc-actions { display: flex; gap: 8px; }
+  .bc-send {
+    flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px; text-decoration: none;
+    background: var(--accent); color: var(--accent-ink);
+    font-family: 'Cairo', sans-serif; font-weight: 800; font-size: 12.5px; padding: 10px; border-radius: 10px;
+  }
+  .bc-send.alt { background: var(--gold); color: #1B1210; }
+  .bc-empty, .bc-loading { text-align: center; color: var(--muted); font-size: 13px; padding: 30px 10px; }
+
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  .stat-tile {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 13px; padding: 14px;
+  }
+  .stat-tile .label { font-size: 11.5px; color: var(--muted); font-weight: 700; margin-bottom: 6px; }
+  .stat-tile .value {
+    font-family: 'Cairo', sans-serif; font-weight: 800; font-size: 19px;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-tile.accent .value { color: var(--accent); }
+  .stat-tile.ok .value { color: var(--ok); }
+  .stat-tile.gold .value { color: var(--gold); }
+  .breakdown { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+  .bd-row { display: flex; justify-content: space-between; font-size: 13px; padding: 9px 12px;
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; }
+  .bd-row .v { font-variant-numeric: tabular-nums; font-weight: 700; }
+
+  .due-list { display: flex; flex-direction: column; gap: 9px; margin-top: 12px; }
+  .due-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    border: 1px solid var(--border); border-radius: 11px; padding: 11px 13px; background: var(--surface-2);
+  }
+  .due-row .info { min-width: 0; }
+  .due-row .due-label { font-weight: 700; font-size: 13.5px; }
+  .due-row .due-meta { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .due-row button {
+    flex: none; appearance: none; border: none; background: var(--ok); color: #fff;
+    font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 12px;
+    padding: 8px 12px; border-radius: 9px; cursor: pointer;
+  }
+  .due-row button:disabled { opacity: .5; }
+
+  .log-meta { font-size: 11.5px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+</style>
+
+<div class="wrap">
+  <div class="brand">
+    <div class="belt-badge">
+      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Shiko Academy">
+        <g transform="skewX(-8)">
+          <path d="M32 14C32 9 16 9 16 16c0 7 15 5 15 12 0 7-14 6.5-16 3" stroke="white" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <path d="M34 9V39" stroke="white" stroke-width="5" stroke-linecap="round"/>
+          <path d="M34 24L44 12" stroke="white" stroke-width="5" stroke-linecap="round"/>
+          <path d="M34 24L44 36" stroke="white" stroke-width="5" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <p class="brand-name" dir="ltr">Shiko Academy</p>
+      <p class="brand-sub">التسجيل، المستحقات، والمتابعة</p>
+    </div>
+  </div>
+
+  <!-- شاشة الدخول -->
+  <div class="setup" id="gateScreen" hidden>
+    <div style="display:flex;justify-content:center;margin:4px 0 14px;">
+      <div style="width:72px;height:72px;border-radius:20px;background:linear-gradient(145deg,var(--accent),#7C0F21);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 0 rgba(0,0,0,.15) inset;">
+        <svg viewBox="0 0 48 48" width="46" height="46" fill="none" xmlns="http://www.w3.org/2000/svg"><g transform="skewX(-8)"><path d="M32 14C32 9 16 9 16 16c0 7 15 5 15 12 0 7-14 6.5-16 3" stroke="white" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M34 9V39" stroke="white" stroke-width="5" stroke-linecap="round"/><path d="M34 24L44 12" stroke="white" stroke-width="5" stroke-linecap="round"/><path d="M34 24L44 36" stroke="white" stroke-width="5" stroke-linecap="round"/></g></svg>
+      </div>
+    </div>
+    <h3 style="margin:0 0 10px;font-size:15px;">دخول البوابة</h3>
+    <p>اكتب كود الدخول اللي وصلك من الأكاديمية.</p>
+    <div class="field">
+      <label for="gateInput">كود الدخول</label>
+      <input id="gateInput" type="password" autocomplete="off">
+    </div>
+    <button class="submit" id="gateBtn" type="button">دخول</button>
+    <div class="note err" id="gateErr" hidden></div>
+  </div>
+
+
+  <!-- الشاشة الرئيسية -->
+  <div id="mainScreen" hidden>
+    <div class="tabs" role="tablist">
+      <button class="tab-btn" id="tabOverview" role="tab" aria-selected="true" type="button">نظرة عامة</button>
+      <button class="tab-btn" id="tabPlayer" role="tab" aria-selected="false" type="button">تسجيل لاعب</button>
+      <button class="tab-btn" id="tabAttendance" role="tab" aria-selected="false" type="button">تسجيل حضور</button>
+      <button class="tab-btn" id="tabPayments" role="tab" aria-selected="false" type="button">الدفعات</button>
+      <button class="tab-btn" id="tabBroadcast" role="tab" aria-selected="false" type="button">بث للأولياء</button>
+      <button class="tab-btn" id="tabReport" role="tab" aria-selected="false" type="button">تقرير شهري</button>
+      <button class="tab-btn" id="tabLog" role="tab" aria-selected="false" type="button">سجل العمليات</button>
+    </div>
+
+    <div class="card">
+
+      <!-- نظرة عامة -->
+      <div id="overviewView">
+        <div class="stat-grid">
+          <div class="stat-tile ok">
+            <div class="label">محصّل هذا الشهر</div>
+            <div class="value" id="ov_collected">—</div>
+          </div>
+          <div class="stat-tile accent">
+            <div class="label">مستحقات متأخرة</div>
+            <div class="value" id="ov_overdue">—</div>
+          </div>
+          <div class="stat-tile gold">
+            <div class="label">مستحقات قادمة</div>
+            <div class="value" id="ov_upcoming">—</div>
+          </div>
+          <div class="stat-tile">
+            <div class="label">لاعبون عليهم مستحقات</div>
+            <div class="value" id="ov_duePlayers">—</div>
+          </div>
+        </div>
+        <div class="breakdown" id="ov_breakdown"></div>
+        <button class="submit secondary" id="ov_refresh" type="button">تحديث ↻</button>
+
+        <div class="field" style="margin-top:20px;">
+          <label for="branchSelect">ملخص فرع معيّن</label>
+          <select id="branchSelect"><option value="">اختر الفرع...</option></select>
+        </div>
+        <div id="branchStats" hidden>
+          <div class="stat-grid">
+            <div class="stat-tile">
+              <div class="label">عدد اللاعبين</div>
+              <div class="value" id="br_total">—</div>
+            </div>
+            <div class="stat-tile ok">
+              <div class="label">مسددين</div>
+              <div class="value" id="br_paid">—</div>
+            </div>
+            <div class="stat-tile accent">
+              <div class="label">غير مسددين</div>
+              <div class="value" id="br_unpaid">—</div>
+            </div>
+            <div class="stat-tile gold">
+              <div class="label">إجمالي المستحق</div>
+              <div class="value" id="br_due">—</div>
+            </div>
+          </div>
+        </div>
+        <div class="bc-empty" id="branchEmpty" hidden>لا يوجد لاعبون في هذا الفرع.</div>
+      </div>
+
+      <!-- فورم تسجيل لاعب -->
+      <form id="playerForm" hidden>
+        <div class="field"><label for="p_name">اسم اللاعب</label><input id="p_name" required></div>
+        <div class="field"><label for="p_academy">الأكاديمية / الفرع</label>
+          <select id="p_academy" required><option value="">اختر الفرع</option></select></div>
+        <div class="field">
+          <label for="p_belt">الحزام / المستوى</label>
+          <select id="p_belt" required>
+            <option value="">اختر الحزام</option>
+            <option>أبيض</option><option>أصفر</option><option>برتقالي</option>
+            <option>أخضر</option><option>أزرق</option><option>بني</option><option>أسود</option>
+          </select>
+        </div>
+        <div class="field"><label for="p_parent">اسم ولي الأمر</label><input id="p_parent" required></div>
+        <div class="field"><label for="p_phone">رقم واتساب ولي الأمر (ابدأ بـ 20 بدل الصفر)</label>
+          <input id="p_phone" inputmode="numeric" placeholder="201012345678" required></div>
+        <div class="field"><label for="p_date">تاريخ الالتحاق</label><input id="p_date" type="date" required></div>
+        <button class="submit" type="submit" id="p_submit">تسجيل اللاعب</button>
+      </form>
+
+      <!-- فورم الحضور -->
+      <form id="attForm" hidden>
+        <div class="field"><label for="a_id">اللاعب</label>
+          <select id="a_id" required><option value="">اختر اللاعب</option></select>
+        </div>
+        <div class="field"><label for="a_date">التاريخ</label><input id="a_date" type="date" required></div>
+        <div class="field">
+          <label>الحالة</label>
+          <div class="seg">
+            <label class="seg-opt"><input type="radio" name="a_status" value="حاضر" checked><span>✓ حاضر</span></label>
+            <label class="seg-opt"><input type="radio" name="a_status" value="غائب"><span>✗ غائب</span></label>
+          </div>
+        </div>
+        <button class="submit" type="submit" id="a_submit">تسجيل الحضور</button>
+      </form>
+
+      <!-- الدفعات -->
+      <div id="paymentsView" hidden>
+        <div class="subtabs">
+          <button class="subtab-btn" id="subtabMarkPaid" aria-selected="true" type="button">تسجيل دفعة</button>
+          <button class="subtab-btn" id="subtabAddDue" aria-selected="false" type="button">إضافة مستحق جديد</button>
+          <button class="subtab-btn" id="subtabDeletePlayer" aria-selected="false" type="button">حذف لاعب</button>
+        </div>
+
+        <!-- تسجيل دفعة (تأكيد سداد) -->
+        <div id="markPaidPanel">
+          <div class="field">
+            <label for="mp_player">اللاعب</label>
+            <select id="mp_player"><option value="">اختر اللاعب</option></select>
+          </div>
+          <button class="submit secondary" id="mp_load" type="button">عرض المستحقات</button>
+          <div class="due-list" id="mp_list"></div>
+        </div>
+
+        <!-- إضافة مستحق جديد -->
+        <div id="addDueForm" hidden>
+          <div class="seg" style="margin-bottom:16px;">
+            <label class="seg-opt"><input type="radio" name="ad_scope" value="single" checked><span>لاعب واحد</span></label>
+            <label class="seg-opt"><input type="radio" name="ad_scope" value="bulk"><span>فرع كامل</span></label>
+          </div>
+
+          <form id="addDueSingleForm">
+            <div class="field">
+              <label for="ad_category">نوع المستحق</label>
+              <select id="ad_category" required>
+                <option value="registration">قسط القيد السنوي</option>
+                <option value="exam">قسط الاختبار</option>
+                <option value="subscription">اشتراك شهري</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ad_player">اللاعب</label>
+              <select id="ad_player" required><option value="">اختر اللاعب</option></select>
+            </div>
+            <div class="field">
+              <label for="ad_amount">المبلغ (جنيه)</label>
+              <input id="ad_amount" type="number" min="0" step="1" required>
+            </div>
+            <div class="field" id="ad_dateField">
+              <label for="ad_date" id="ad_dateLabel">تاريخ الاستحقاق</label>
+              <input id="ad_date" type="date" required>
+            </div>
+            <button class="submit" type="submit" id="ad_submit">إضافة المستحق</button>
+          </form>
+
+          <form id="addDueBulkForm" hidden>
+            <div class="field">
+              <label for="adb_category">نوع المستحق</label>
+              <select id="adb_category" required>
+                <option value="registration">قسط القيد السنوي</option>
+                <option value="exam">قسط الاختبار</option>
+                <option value="subscription">اشتراك شهري</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="adb_academy">الفرع</label>
+              <select id="adb_academy" required><option value="">اختر الفرع</option></select>
+            </div>
+            <div class="field">
+              <label for="adb_amount">المبلغ لكل لاعب (جنيه)</label>
+              <input id="adb_amount" type="number" min="0" step="1" required>
+            </div>
+            <div class="field" id="adb_dateField">
+              <label for="adb_date" id="adb_dateLabel">تاريخ الاستحقاق</label>
+              <input id="adb_date" type="date" required>
+            </div>
+            <div class="note err" style="margin-top:0;">
+              <span>⚠️</span><span>هيتم إضافة نفس المستحق لكل لاعبي هذا الفرع دفعة واحدة. تأكد من المبلغ والتاريخ قبل الإرسال.</span>
+            </div>
+            <button class="submit" type="submit" id="adb_submit" style="margin-top:14px;">إضافة المستحق لكل لاعبي الفرع</button>
+          </form>
+        </div>
+
+        <!-- حذف لاعب -->
+        <div id="deletePlayerPanel" hidden>
+          <div class="field">
+            <label for="dp_player">اللاعب</label>
+            <select id="dp_player"><option value="">اختر اللاعب</option></select>
+          </div>
+          <div class="note err" style="margin-top:0;">
+            <span>⚠️</span><span>تحذير: حذف اللاعب هيمسح كل بياناته (المستحقات، الحضور، الرسائل) نهائيًا ولا يمكن التراجع عنه.</span>
+          </div>
+          <button class="submit" id="dp_delete" type="button" style="background:var(--err);margin-top:14px;">حذف اللاعب نهائيًا</button>
+        </div>
+      </div>
+
+      <!-- شاشة البث لأولياء الأمور -->
+      <div id="broadcastView" hidden>
+        <div class="filters">
+          <button class="chip" id="chipAll" aria-pressed="true" type="button">الكل</button>
+          <button class="chip" id="chipDue" aria-pressed="false" type="button">عليهم مستحقات</button>
+          <button class="chip" id="chipRefresh" type="button">تحديث ↻</button>
+        </div>
+        <div class="bc-list" id="bcList"></div>
+      </div>
+
+      <!-- التقرير الشهري المفصّل -->
+      <div id="reportView" hidden>
+        <div class="field">
+          <label for="rp_month">الشهر</label>
+          <input id="rp_month" type="month">
+        </div>
+        <button class="submit secondary" id="rp_load" type="button">عرض التقرير</button>
+        <div id="rp_results" style="margin-top:14px;"></div>
+      </div>
+
+      <!-- شاشة سجل العمليات -->
+      <div id="logView" hidden>
+        <div class="filters">
+          <button class="chip" id="logRefresh" type="button">تحديث ↻</button>
+        </div>
+        <div class="bc-list" id="logList"></div>
+      </div>
+
+      <div class="note ok" id="okNote" hidden><span>✅</span><span id="okText"></span></div>
+      <div class="note err" id="errNote" hidden><span>⚠️</span><span id="errText"></span></div>
+    </div>
+    <button class="link-btn" id="resetApi" type="button">قفل البوابة</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var API_URL = 'https://script.google.com/macros/s/AKfycbydil8k9cTTZme2LuN2hRfwCQehDRLU1HWOCb6NwsYtxBFJZt0WbCRbNHNihTY0wAMFAA/exec';
+  var GATE_KEY = 'shiko_portal_session';
+  var apiUrl = API_URL;
+  var portalKey = '';
+  try { portalKey = sessionStorage.getItem(GATE_KEY) || ''; } catch (e) {}
+  function withKey(o) { o.key = portalKey; return o; }
+
+  var gateScreen = document.getElementById('gateScreen');
+  var mainScreen = document.getElementById('mainScreen');
+  function showGate() { gateScreen.hidden = false; mainScreen.hidden = true; }
+  function showMain() { gateScreen.hidden = true; mainScreen.hidden = false; loadOverview(); loadBranches(); loadAcademies(); }
+
+  if (portalKey) { showMain(); } else { showGate(); }
+
+  function tryGate() {
+    var val = document.getElementById('gateInput').value.trim();
+    var err = document.getElementById('gateErr');
+    var btn = document.getElementById('gateBtn');
+    if (!val) { err.textContent = 'اكتب كود الدخول الأول.'; err.hidden = false; return; }
+    btn.disabled = true;
+    err.hidden = true;
+    fetch(API_URL + '?key=' + encodeURIComponent(val) + '&action=overview')
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        btn.disabled = false;
+        if (j && j.ok === false) {
+          err.textContent = 'الكود غلط، جرب تاني.';
+          err.hidden = false;
+          return;
+        }
+        portalKey = val;
+        try { sessionStorage.setItem(GATE_KEY, val); } catch (e) {}
+        showMain();
+      })
+      .catch(function () {
+        btn.disabled = false;
+        err.textContent = 'مش قادر أوصل للسيرفر، جرب تاني.';
+        err.hidden = false;
+      });
+  }
+  document.getElementById('gateBtn').addEventListener('click', tryGate);
+  document.getElementById('gateInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') tryGate(); });
+
+  document.getElementById('resetApi').addEventListener('click', function () {
+    try { sessionStorage.removeItem(GATE_KEY); } catch (e) {}
+    document.getElementById('gateInput').value = '';
+    showGate();
+  });
+
+
+  /* ---------- أدوات مشتركة ---------- */
+  var okNote = document.getElementById('okNote');
+  var errNote = document.getElementById('errNote');
+  function hideNotes() { okNote.hidden = true; errNote.hidden = true; }
+  function showOk(msg) { errNote.hidden = true; document.getElementById('okText').textContent = msg; okNote.hidden = false; }
+  function showErr(msg) { okNote.hidden = true; document.getElementById('errText').textContent = msg; errNote.hidden = false; }
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function fmtMoney(n) { return (Number(n) || 0).toLocaleString('ar') + ' ج.م'; }
+
+  function post(payload, btn, onOk, onErr) {
+    btn.disabled = true;
+    var originalText = btn.textContent;
+    btn.textContent = 'جاري الإرسال...';
+    fetch(apiUrl, { method: 'POST', body: JSON.stringify(withKey(payload)) })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (data.status === 'ok') { onOk(data); }
+        else { (onErr || showErr)(data.message || 'حدث خطأ غير متوقع.'); }
+      })
+      .catch(function () { (onErr || showErr)('تعذر الاتصال بالخادم. تأكد من صحة رابط الـ Web App ومن اتصالك بالإنترنت.'); })
+      .finally(function () { btn.disabled = false; btn.textContent = originalText; });
+  }
+
+  /* ---------- التبديل بين الشاشات ---------- */
+  var tabs = {
+    overview: { btn: document.getElementById('tabOverview'), view: document.getElementById('overviewView') },
+    player: { btn: document.getElementById('tabPlayer'), view: document.getElementById('playerForm') },
+    attendance: { btn: document.getElementById('tabAttendance'), view: document.getElementById('attForm') },
+    payments: { btn: document.getElementById('tabPayments'), view: document.getElementById('paymentsView') },
+    broadcast: { btn: document.getElementById('tabBroadcast'), view: document.getElementById('broadcastView') },
+    report: { btn: document.getElementById('tabReport'), view: document.getElementById('reportView') },
+    log: { btn: document.getElementById('tabLog'), view: document.getElementById('logView') }
+  };
+  function selectTab(which) {
+    Object.keys(tabs).forEach(function (key) {
+      tabs[key].btn.setAttribute('aria-selected', String(key === which));
+      tabs[key].view.hidden = key !== which;
+    });
+    hideNotes();
+    if (which === 'overview') { loadOverview(); loadBranches(); }
+    if (which === 'broadcast') loadBroadcastList();
+    if (which === 'log') loadLog();
+    if (which === 'player') loadAcademies();
+    if (which === 'payments' || which === 'attendance') ensurePlayersLoaded();
+  }
+  Object.keys(tabs).forEach(function (key) {
+    tabs[key].btn.addEventListener('click', function () { selectTab(key); });
+  });
+
+  // تاريخ اليوم كقيمة افتراضية
+  var today = new Date().toISOString().slice(0, 10);
+  document.getElementById('p_date').value = today;
+  document.getElementById('a_date').value = today;
+  document.getElementById('ad_date').value = today;
+
+  /* ---------- قائمة الفروع الثابتة (من شيت "الفروع") ---------- */
+  var academiesData = null;
+  var p_academy = document.getElementById('p_academy');
+  var academySelects = [p_academy, document.getElementById('adb_academy')];
+  function loadAcademies(force) {
+    if (academiesData && !force) return Promise.resolve(academiesData);
+    return fetch(apiUrl + '?key=' + encodeURIComponent(portalKey) + '&action=academies')
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        academiesData = Array.isArray(data) ? data : [];
+        var optionsHtml = !academiesData.length
+          ? '<option value="">لا يوجد فروع معرّفة — أضف شيت "الفروع"</option>'
+          : '<option value="">اختر الفرع</option>' + academiesData.map(function (a) {
+              return '<option value="' + escapeHtml(a) + '">' + escapeHtml(a) + '</option>';
+            }).join('');
+        academySelects.forEach(function (sel) {
+          var current = sel.value;
+          sel.innerHTML = optionsHtml;
+          if (current) sel.value = current;
+        });
+        return academiesData;
+      })
+      .catch(function () { return academiesData || []; });
+  }
+
+  /* ---------- تسجيل لاعب جديد ---------- */
+  document.getElementById('playerForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    hideNotes();
+    var payload = {
+      type: 'player',
+      name: document.getElementById('p_name').value.trim(),
+      academy: document.getElementById('p_academy').value.trim(),
+      belt: document.getElementById('p_belt').value,
+      parentName: document.getElementById('p_parent').value.trim(),
+      parentPhone: document.getElementById('p_phone').value.trim(),
+      joinDate: document.getElementById('p_date').value
+    };
+    post(payload, document.getElementById('p_submit'), function (data) {
+      showOk('تم تسجيل اللاعب "' + payload.name + '" بنجاح.');
+      document.getElementById('playerForm').reset();
+      document.getElementById('p_date').value = today;
+      ensurePlayersLoaded(true); // تحديث قوائم اللاعبين عشان يظهر اللاعب الجديد
+    });
+  });
+
+  /* ---------- تسجيل حضور ---------- */
+  document.getElementById('attForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    hideNotes();
+    var statusEl = document.querySelector('input[name="a_status"]:checked');
+    var payload = {
+      type: 'attendance',
+      playerId: document.getElementById('a_id').value,
+      date: document.getElementById('a_date').value,
+      status: statusEl ? statusEl.value : 'حاضر'
+    };
+    if (!payload.playerId) { showErr('اختر اللاعب أولاً.'); return; }
+    post(payload, document.getElementById('a_submit'), function () {
+      showOk('تم تسجيل الحضور بنجاح.');
+      document.getElementById('a_id').value = '';
+    });
+  });
+
+  /* ---------- قائمة اللاعبين المشتركة (تُملأ باسم اللاعب فقط، بدون أي كود) ---------- */
+  var playersData = null;
+  var playerSelects = [
+    document.getElementById('a_id'),
+    document.getElementById('mp_player'),
+    document.getElementById('ad_player'),
+    document.getElementById('dp_player')
+  ];
+
+  function ensurePlayersLoaded(force) {
+    if (playersData && !force) return Promise.resolve(playersData);
+    return fetch(apiUrl + '?key=' + encodeURIComponent(portalKey) + '&action=list')
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        playersData = Array.isArray(data) ? data : [];
+        var optionsHtml = '<option value="">اختر اللاعب</option>' + playersData.map(function (p) {
+          return '<option value="' + escapeHtml(p.id) + '">' + escapeHtml(p.name) +
+            (p.academy ? ' — ' + escapeHtml(p.academy) : '') + '</option>';
+        }).join('');
+        playerSelects.forEach(function (sel) {
+          var current = sel.value;
+          sel.innerHTML = optionsHtml;
+          if (current) sel.value = current;
+        });
+        return playersData;
+      })
+      .catch(function () { return playersData || []; });
+  }
+
+  /* ---------- نظرة عامة شهرية ---------- */
+  function loadOverview() {
+    document.getElementById('ov_breakdown').innerHTML = '<div class="bc-loading">جاري التحميل...</div>';
+    fetch(apiUrl + '?key=' + encodeURIComponent(portalKey) + '&action=overview')
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        document.getElementById('ov_collected').textContent = fmtMoney(d.collectedThisMonth);
+        document.getElementById('ov_overdue').textContent = fmtMoney(d.overdueTotal);
+        document.getElementById('ov_upcoming').textContent = fmtMoney(d.upcomingTotal);
+        document.getElementById('ov_duePlayers').textContent = d.playersWithDues + ' من ' + d.totalPlayers;
+        var cat = { registration: 'قيد سنوي', exam: 'اختبارات', subscription: 'اشتراك شهري' };
+        var rows = Object.keys(cat).map(function (k) {
+          return '<div class="bd-row"><span>' + cat[k] + ' — محصّل / متبقٍ</span>' +
+            '<span class="v">' + fmtMoney(d.collectedByCategory[k]) + ' / ' + fmtMoney(d.outstandingByCategory[k]) + '</span></div>';
+        }).join('');
+        document.getElementById('ov_breakdown').innerHTML = rows;
+      })
+      .catch(function () {
+        document.getElementById('ov_breakdown').innerHTML = '<div class="bc-empty">تعذر تحميل البيانات. تأكد من رابط الـ Web App.</div>';
+      });
+  }
+  document.getElementById('ov_refresh').addEventListener('click', function () { loadOverview(); loadBranches(true); });
+
+  /* ---------- ملخص الفروع (الأكاديميات) ---------- */
+  var branchSelect = document.getElementById('branchSelect');
+  var branchStats = document.getElementById('branchStats');
+  var branchEmpty = document.getElementById('branchEmpty');
+  var branchesData = null;
+
+  function loadBranches(force) {
+    if (branchesData && !force) { populateBranchSelect(); return Promise.resolve(branchesData); }
+    return fetch(apiUrl + '?key=' + encodeURIComponent(portalKey) + '&action=branches')
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        branchesData = Array.isArray(data) ? data : [];
+        populateBranchSelect();
+        return branchesData;
+      })
+      .catch(function () { return branchesData || []; });
+  }
+  function populateBranchSelect() {
+    var current = branchSelect.value;
+    branchSelect.innerHTML = '<option value="">اختر الفرع...</option>' + branchesData.map(function (b) {
+      return '<option value="' + escapeHtml(b.academy) + '">' + escapeHtml(b.academy) + ' (' + b.totalPlayers + ')</option>';
+    }).join('');
+    if (current) branchSelect.value = current;
+  }
+  branchSelect.addEventListener('change', function () {
+    var val = branchSelect.value;
+    if (!val || !branchesData) { branchStats.hidden = true; branchEmpty.hidden = true; return; }
+    var b = branchesData.find(function (x) { return x.academy === val; });
+    if (!b) { branchStats.hidden = true; branchEmpty.hidden = true; return; }
+    if (b.totalPlayers === 0) { branchStats.hidden = true; branchEmpty.hidden = false; return; }
+    branchEmpty.hidden = true;
+    document.getElementById('br_total').textContent = b.totalPlayers;
+    document.getElementById('br_paid').textContent = b.paidPlayers;
+    document.getElementById('br_unpaid').textContent = b.unpaidPlayers;
+    document.getElementById('br_due').textContent = fmtMoney(b.totalDue);
+    branchStats.hidden = false;
+  });
+
+  /* ---------- الدفعات: تسجيل دفعة (تأكيد سداد) ---------- */
+  var subtabMarkPaid = document.getElementById('subtabMarkPaid');
+  var subtabAddDue = document.getElementById('subtabAddDue');
+  var subtabDeletePlayer = document.getElementById('subtabDeletePlayer');
+  var markPaidPanel = document.getElementById('markPaidPanel');
+  var addDueForm = document.getElementById('addDueForm');
+  var deletePlayerPanel = document.getElementById('deletePlayerPanel');
+  var paymentSubtabs = {
+    markPaid: { btn: subtabMarkPaid, view: markPaidPanel },
+    addDue: { btn: subtabAddDue, view: addDueForm },
+    deletePlayer: { btn: subtabDeletePlayer, view: deletePlayerPanel }
+  };
+  function selectPaymentSubtab(which) {
+    Object.keys(paymentSubtabs).forEach(function (key) {
+      paymentSubtabs[key].btn.setAttribute('aria-selected', String(key === which));
+      paymentSubtabs[key].view.hidden = key !== which;
+    });
+    hideNotes();
+  }
+  subtabMarkPaid.addEventListener('click', function () { selectPaymentSubtab('markPaid'); });
+  subtabAddDue.addEventListener('click', function () { selectPaymentSubtab('addDue'); });
+  subtabDeletePlayer.addEventListener('click', function () { selectPaymentSubtab('deletePlayer'); });
+
+  var catLabels = { registration: 'قسط القيد', exam: 'قسط الاختبار', subscription: 'اشتراك' };
+
+  function loadDuesList() {
+    hideNotes();
+    var id = document.getElementById('mp_player').value;
+    var listEl = document.getElementById('mp_list');
+    if (!id) { showErr('اختر اللاعب أولاً.'); return; }
+    listEl.innerHTML = '<div class="bc-loading">جاري التحميل...</div>';
+    fetch(apiUrl + '?key=' + encodeURIComponent(portalKey) + '&action=allDues&playerId=' + encodeURIComponent(id))
+      .then(function (r) { return r.json(); })
+      .then(function (dues) {
+        if (!dues.length) { listEl.innerHTML = '<div class="bc-empty">لا يوجد أي مستحقات مسجّلة لهذا اللاعب.</div>'; return; }
+        listEl.innerHTML = dues.map(function (d, idx) {
+          var statusText = d.paid ? ('مدفوع بتاريخ ' + d.paidDate) : ('غير مدفوع — استحقاق ' + d.dueDate);
+          var payBtn = d.paid ? '' : '<button type="button" class="pay-btn" data-idx="' + idx + '">تم الدفع</button>';
+          return '<div class="due-row" data-idx="' + idx + '">' +
+            '<div class="info"><div class="due-label">' + escapeHtml(d.label) + '</div>' +
+            '<div class="due-meta">' + fmtMoney(d.amount) + ' — ' + escapeHtml(statusText) + '</div></div>' +
+            '<div style="display:flex;gap:6px;flex:none;">' + payBtn +
+            '<button type="button" class="del-btn" data-idx="' + idx + '" style="background:var(--err);">حذف</button></div></div>';
+        }).join('');
+        listEl.querySelectorAll('.pay-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var d = dues[Number(btn.dataset.idx)];
+            btn.disabled = true; btn.textContent = '...';
+            fetch(apiUrl, { method: 'POST', body: JSON.stringify(withKey({ type: 'markPaid', category: d.category, rowIndex: d.rowIndex, playerId: id })) })
+              .then(function (r) { return r.json(); })
+              .then(function (res) {
+                if (res.status === 'ok') { showOk('تم تسجيل سداد: ' + d.label); loadDuesList(); }
+                else { btn.disabled = false; btn.textContent = 'تم الدفع'; showErr(res.message || 'تعذر الحفظ.'); }
+              })
+              .catch(function () { btn.disabled = false; btn.textContent = 'تم الدفع'; showErr('تعذر الاتصال بالخادم.'); });
+          });
+        });
+        listEl.querySelectorAll('.del-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var d = dues[Number(btn.dataset.idx)];
+            if (!window.confirm('متأكد من حذف "' + d.label + '"؟ لا يمكن التراجع عن الحذف.')) return;
+            btn.disabled = true; btn.textContent = '...';
+            fetch(apiUrl, { method: 'POST', body: JSON.stringify(withKey({ type: 'deleteDue', category: d.category, rowIndex: d.rowIndex, playerId: id })) })
+              .then(function (r) { return r.json(); })
+              .then(function (res) {
+                if (res.status === 'ok') { showOk('تم حذف: ' + d.label); loadDuesList(); }
+                else { btn.disabled = false; btn.textContent = 'حذف'; showErr(res.message || 'تعذر الحذف.'); }
+              })
+              .catch(function () { btn.disabled = false; btn.textContent = 'حذف'; showErr('تعذر الاتصال بالخادم.'); });
+          });
+        });
+      })
+      .catch(function () { listEl.innerHTML = '<div class="bc-empty">تعذر تحميل المستحقات.</div>'; });
+  }
+  document.getElementById('mp_load').addEventListener('click', loadDuesList);
+
+  /* ---------- حذف لاعب ---------- */
+  document.getElementById('dp_delete').addEventListener('click', function () {
+    hideNotes();
+    var sel = document.getElementById('dp_player');
+    var id = sel.value;
+    var name = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text.split(' — ')[0] : '';
+    if (!id) { showErr('اختر اللاعب أولاً.'); return; }
+    if (!window.confirm('متأكد إنك عايز تحذف "' + name + '" نهائيًا؟ هيتمسح كل بياناته (مستحقات، حضور، رسائل) ولا يمكن التراجع.')) return;
+    var btn = this;
+    btn.disabled = true; btn.textContent = 'جاري الحذف...';
+    fetch(apiUrl, { method: 'POST', body: JSON.stringify(withKey({ type: 'deletePlayer', playerId: id, playerName: name })) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (res.status === 'ok') {
+          showOk('تم حذف اللاعب بنجاح.');
+          sel.value = '';
+          ensurePlayersLoaded(true);
+          loadBranches(true);
+        } else { showErr(res.message || 'تعذر الحذف.'); }
+      })
+      .catch(function () { showErr('تعذر الاتصال بالخادم.'); })
+      .finally(function () { btn.disabled = false; btn.textContent = 'حذف اللاعب نهائيًا'; });
+  });
+
+  /* ---------- الدفعات: إضافة مستحق جديد ---------- */
+  function syncDueDateField(categoryEl, labelEl, dateEl) {
+    if (categoryEl.value === 'subscription') {
+      labelEl.textContent = 'شهر الاستحقاق';
+      dateEl.type = 'month';
+      dateEl.value = today.slice(0, 7);
+    } else {
+      labelEl.textContent = 'تاريخ الاستحقاق';
+      dateEl.type = 'date';
+      dateEl.value = today;
+    }
+  }
+
+  /* --- لاعب واحد --- */
+  var adCategory = document.getElementById('ad_category');
+  var adDateLabel = document.getElementById('ad_dateLabel');
+  var adDate = document.getElementById('ad_date');
+  var addDueSingleForm = document.getElementById('addDueSingleForm');
+  adCategory.addEventListener('change', function () { syncDueDateField(adCategory, adDateLabel, adDate); });
+  syncDueDateField(adCategory, adDateLabel, adDate);
+
+  addDueSingleForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    hideNotes();
+    var category = adCategory.value;
+    var playerId = document.getElementById('ad_player').value;
+    if (!playerId) { showErr('اختر اللاعب أولاً.'); return; }
+    var payload = { type: 'addDue', category: category, playerId: playerId, amount: document.getElementById('ad_amount').value };
+    if (category === 'subscription') payload.period = adDate.value + '-01';
+    else payload.dueDate = adDate.value;
+    post(payload, document.getElementById('ad_submit'), function () {
+      showOk('تمت إضافة المستحق بنجاح.');
+      addDueSingleForm.reset();
+      syncDueDateField(adCategory, adDateLabel, adDate);
+    });
+  });
+
+  /* --- فرع كامل --- */
+  var adbCategory = document.getElementById('adb_category');
+  var adbDateLabel = document.getElementById('adb_dateLabel');
+  var adbDate = document.getElementById('adb_date');
+  var addDueBulkForm = document.getElementById('addDueBulkForm');
+  adbCategory.addEventListener('change', function () { syncDueDateField(adbCategory, adbDateLabel, adbDate); });
+  syncDueDateField(adbCategory, adbDateLabel, adbDate);
+
+  addDueBulkForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    hideNotes();
+    var category = adbCategory.value;
+    var academy = document.getElementById('adb_academy').value;
+    if (!academy) { showErr('اختر الفرع أولاً.'); return; }
+    if (!window.confirm('هيتم إضافة نفس المستحق لكل لاعبي "' + academy + '". تأكيد؟')) return;
+    var payload = { type: 'addDueBulk', category: category, academy: academy, amount: document.getElementById('adb_amount').value };
+    if (category === 'subscription') payload.period = adbDate.value + '-01';
+    else payload.dueDate = adbDate.value;
+    post(payload, document.getElementById('adb_submit'), function (data) {
+      showOk('تمت إضافة المستحق لـ ' + (data.count || 0) + ' لاعب في "' + academy + '".');
+      addDueBulkForm.reset();
+      syncDueDateField(adbCategory, adbDateLabel, adbDate);
+      loadBranches(true);
+    });
+  });
+
+  /* --- التبديل بين لاعب واحد / فرع كامل --- */
+  document.querySelectorAll('input[name="ad_scope"]').forEach(function (radio) {
+    radio.addEventListener('change', function () {
+      var bulk = this.value === 'bulk';
+      addDueSingleForm.hidden = bulk;
+      addDueBulkForm.hidden = !bulk;
+      hideNotes();
+      if (bulk) loadAcademies();
+    });
+  });
+
+  /* ---------- شاشة البث لأولياء الأمور ---------- */
+  var bcList = document.getElementById('bcList');
+  var chipAll = document.getElementById('chipAll');
+  var chipDue = document.getElementById('chipDue');
+  var chipRefresh = document.getElementById('chipRefresh');
+  var broadcastData = null;
+  var broadcastFilter = 'all';
+
+  function hasDue(p) {
+    var reg = parseFloat(p.registrationDue) || 0;
+    var exam = parseFloat(p.examDue) || 0;
+    return reg > 0 || exam > 0 || p.subscriptionStatus === 'غير مدفوع';
+  }
+  function badgeFor(p) {
+    var badges = '';
+    var reg = parseFloat(p.registrationDue) || 0;
+    var exam = parseFloat(p.examDue) || 0;
+    if (reg > 0) badges += '<span class="badge warn">قيد: ' + fmtMoney(reg) + '</span>';
+    if (exam > 0) badges += '<span class="badge warn">اختبار: ' + fmtMoney(exam) + '</span>';
+    if (p.subscriptionStatus === 'غير مدفوع') badges += '<span class="badge warn">اشتراك الشهر غير مدفوع</span>';
+    else if (p.subscriptionStatus === 'مدفوع') badges += '<span class="badge good">اشتراك مدفوع</span>';
+    if (Number(p.absentDaysThisMonth) > 0) badges += '<span class="badge">غياب: ' + p.absentDaysThisMonth + ' يوم</span>';
+    return badges || '<span class="badge good">لا مستحقات</span>';
+  }
+  function reminderMessage(p) {
+    var lines = ['مرحباً، نود تذكيركم بحالة اللاعب ' + p.name + ' في ' + p.academy + ':'];
+    var reg = parseFloat(p.registrationDue) || 0, exam = parseFloat(p.examDue) || 0;
+    if (reg > 0) lines.push('- المتبقي من قسط القيد السنوي: ' + fmtMoney(reg));
+    if (exam > 0) lines.push('- المتبقي من قسط الاختبار: ' + fmtMoney(exam));
+    lines.push('- حالة اشتراك هذا الشهر: ' + p.subscriptionStatus);
+    lines.push('نشكر تعاونكم، إدارة الأكاديمية.');
+    return lines.join('\n');
+  }
+  function monthlyReportMessage(p) {
+    var now = new Date();
+    var monthName = now.toLocaleDateString('ar', { month: 'long', year: 'numeric' });
+    var lines = ['تقرير متابعة شهر ' + monthName + ' — اللاعب ' + p.name + ' (' + p.academy + '):'];
+    lines.push('- أيام الحضور هذا الشهر: ' + p.presentDaysThisMonth);
+    lines.push('- أيام الغياب هذا الشهر: ' + p.absentDaysThisMonth);
+    lines.push('- نسبة الحضور الإجمالية: ' + (p.attendanceRate || '-'));
+    var reg = parseFloat(p.registrationDue) || 0, exam = parseFloat(p.examDue) || 0;
+    lines.push('- المتبقي من قسط القيد السنوي: ' + fmtMoney(reg));
+    lines.push('- المتبقي من قسط الاختبار: ' + fmtMoney(exam));
+    lines.push('- حالة اشتراك هذا الشهر: ' + p.subscriptionStatus);
+    lines.push('نشكر متابعتكم المستمرة، إدارة الأكاديمية.');
+    return lines.join('\n');
+  }
+  function waLinkFor(p, text) {
+    if (!p.waLink) return '';
+    var phoneMatch = p.waLink.match(/wa\.me\/(\d+)/);
+    var phone = phoneMatch ? phoneMatch[1] : '';
+    return phone ? 'https://wa.me/' + phone + '?text=' + encodeURIComponent(text) : '';
+  }
+
+  function renderBroadcast() {
+    if (!broadcastData) return;
+    var rows = broadcastFilter === 'due' ? broadcastData.filter(hasDue) : broadcastData;
+    if (!rows.length) { bcList.innerHTML = '<div class="bc-empty">لا يوجد لاعبون مطابقون.</div>'; return; }
+    bcList.innerHTML = rows.map(function (p) {
+      var remLink = waLinkFor(p, reminderMessage(p));
+      var repLink = waLinkFor(p, monthlyReportMessage(p));
+      var remAttrs = remLink ? ' href="' + remLink + '" target="_blank" rel="noopener"' : ' style="opacity:.5;pointer-events:none"';
+      var repAttrs = repLink ? ' href="' + repLink + '" target="_blank" rel="noopener"' : ' style="opacity:.5;pointer-events:none"';
+      return '' +
+        '<div class="bc-card">' +
+          '<div class="bc-top"><div>' +
+            '<div class="bc-name">' + escapeHtml(p.name || p.id) + '</div>' +
+            '<div class="bc-academy">' + escapeHtml(p.academy || '') + '</div>' +
+          '</div></div>' +
+          '<div class="bc-badges">' + badgeFor(p) + '</div>' +
+          '<div class="bc-actions">' +
+            '<a class="bc-send"' + remAttrs + '>↗ تذكير بالمستحقات</a>' +
+            '<a class="bc-send alt"' + repAttrs + '>↗ تقرير شهري</a>' +
+          '</div>' +
+        '</div>';
+    }).join('');
+  }
+
+  function loadBroadcastList(force) {
+    if (broadcastData && !force) { renderBroadcast(); return; }
+    bcList.innerHTML = '<div class="bc-loading">جاري تحميل قائمة اللاعبين...</div>';
+    fetch(apiUrl + '?key=' + encodeURIComponent(portalKey) + '&action=list')
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        broadcastData = Array.isArray(data) ? data : [];
+        playersData = broadcastData;
+        renderBroadcast();
+      })
+      .catch(function () { bcList.innerHTML = '<div class="bc-empty">تعذر تحميل القائمة. تأكد من رابط الـ Web App وحاول "تحديث".</div>'; });
+  }
+  chipAll.addEventListener('click', function () {
+    broadcastFilter = 'all'; chipAll.setAttribute('aria-pressed', 'true'); chipDue.setAttribute('aria-pressed', 'false'); renderBroadcast();
+  });
+  chipDue.addEventListener('click', function () {
+    broadcastFilter = 'due'; chipDue.setAttribute('aria-pressed', 'true'); chipAll.setAttribute('aria-pressed', 'false'); renderBroadcast();
+  });
+  chipRefresh.addEventListener('click', function () { loadBroadcastList(true); });
+
+  /* ---------- شاشة سجل العمليات ---------- */
+  var logList = document.getElementById('logList');
+  var logRefresh = document.getElementById('logRefresh');
+  var logData = null;
+
+  function actionBadgeClass(type) {
+    type = type || '';
+    if (type.indexOf('دفعة') > -1) return 'good';
+    if (type.indexOf('مستحق') > -1) return 'warn';
+    return '';
+  }
+
+  function renderLog() {
+    if (!logData) return;
+    if (!logData.length) { logList.innerHTML = '<div class="bc-empty">لا يوجد عمليات مسجّلة بعد.</div>'; return; }
+    logList.innerHTML = logData.map(function (item) {
+      var badgeCls = actionBadgeClass(item.actionType);
+      var subtitle = item.playerName ? escapeHtml(item.playerName) + (item.playerId ? ' (' + escapeHtml(item.playerId) + ')' : '') : (item.playerId ? escapeHtml(item.playerId) : '');
+      return '' +
+        '<div class="bc-card">' +
+          '<div class="bc-top">' +
+            '<div>' +
+              '<div class="bc-name">' + escapeHtml(item.actionType || '') + '</div>' +
+              (subtitle ? '<div class="bc-academy">' + subtitle + '</div>' : '') +
+            '</div>' +
+            '<span class="badge' + (badgeCls ? ' ' + badgeCls : '') + '">' + escapeHtml(item.date || '') + '</span>' +
+          '</div>' +
+          (item.details ? '<div class="log-meta">' + escapeHtml(item.details) + '</div>' : '') +
+        '</div>';
+    }).join('');
+  }
+
+  function loadLog(force) {
+    if (logData && !force) { renderLog(); return; }
+    logList.innerHTML = '<div class="bc-loading">جاري تحميل السجل...</div>';
+    fetch(apiUrl + '?key=' + encodeURIComponent(portalKey) + '&action=log&limit=100')
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        logData = Array.isArray(data) ? data : [];
+        renderLog();
+      })
+      .catch(function () { logList.innerHTML = '<div class="bc-empty">تعذر تحميل السجل. تأكد من رابط الـ Web App وأنك نشرت آخر نسخة من الكود.</div>'; });
+  }
+  logRefresh.addEventListener('click', function () { loadLog(true); });
+
+  /* ---------- التقرير الشهري المفصّل ---------- */
+  var rpMonth = document.getElementById('rp_month');
+  var rpResults = document.getElementById('rp_results');
+  rpMonth.value = today.slice(0, 7);
+
+  function loadMonthlyReport() {
+    hideNotes();
+    var m = rpMonth.value;
+    if (!m) { showErr('اختر الشهر أولاً.'); return; }
+    rpResults.innerHTML = '<div class="bc-loading">جاري التحميل...</div>';
+    fetch(apiUrl + '?key=' + encodeURIComponent(portalKey) + '&action=monthlyReport&month=' + encodeURIComponent(m))
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        var cat = { registration: 'قيد سنوي', exam: 'اختبارات', subscription: 'اشتراك شهري' };
+        var catRows = Object.keys(cat).map(function (k) {
+          return '<div class="bd-row"><span>' + cat[k] + '</span>' +
+            '<span class="v">' + fmtMoney(d.collectedByCategory[k]) + ' محصّل / ' + fmtMoney(d.dueThisMonthByCategory[k]) + ' مستحق</span></div>';
+        }).join('');
+        rpResults.innerHTML =
+          '<div class="stat-grid">' +
+            '<div class="stat-tile ok"><div class="label">محصّل في الشهر</div><div class="value">' + fmtMoney(d.collected) + '</div></div>' +
+            '<div class="stat-tile accent"><div class="label">إجمالي مستحق الشهر</div><div class="value">' + fmtMoney(d.dueThisMonth) + '</div></div>' +
+            '<div class="stat-tile gold"><div class="label">لسه متأخر من الشهر ده</div><div class="value">' + fmtMoney(d.unpaidFromThisMonth) + '</div></div>' +
+            '<div class="stat-tile"><div class="label">نسبة التحصيل</div><div class="value">' + (d.collectionRate === null ? '—' : d.collectionRate + '%') + '</div></div>' +
+          '</div>' +
+          '<div class="breakdown">' + catRows +
+            '<div class="bd-row"><span>لاعبون سدّدوا في الشهر ده</span><span class="v">' + d.paidPlayersCount + '</span></div>' +
+            '<div class="bd-row"><span>لاعبون عليهم مستحقات مستحقّة في الشهر ده</span><span class="v">' + d.duePlayersCount + '</span></div>' +
+          '</div>';
+      })
+      .catch(function () { rpResults.innerHTML = '<div class="bc-empty">تعذر تحميل التقرير.</div>'; });
+  }
+  document.getElementById('rp_load').addEventListener('click', loadMonthlyReport);
+})();
+</script>
+
+</body></html>
