@@ -1,4 +1,44 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+  /* ---------- شريط التنقل السفلي (موبايل) ---------- */
+  .bottom-nav { display: none; }
+  .sheet-wrap { display: none; }
+  @media (max-width: 700px) {
+    .tabs { display: none; }
+    .wrap { padding-bottom: 92px; }
+    .brand { margin-bottom: 14px; }
+    .bottom-nav {
+      display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+      background: var(--surface); border-top: 1px solid var(--border);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -6px 18px rgba(27,26,24,.07);
+    }
+    .bnav-item {
+      flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px;
+      background: none; border: 0; padding: 7px 2px; border-radius: 12px;
+      font: 600 11.5px/1 'Tajawal', sans-serif; color: var(--muted); cursor: pointer;
+    }
+    .bnav-item svg { width: 22px; height: 22px; }
+    .bnav-item[aria-selected="true"] { color: var(--accent); background: rgba(173,23,49,.08); }
+    .sheet-wrap { display: block; position: fixed; inset: 0; z-index: 80; }
+    .sheet-wrap[hidden] { display: none !important; }
+    .sheet-backdrop { position: absolute; inset: 0; background: rgba(20,18,16,.42); }
+    .sheet {
+      position: absolute; left: 0; right: 0; bottom: 0; background: var(--surface);
+      border-radius: 20px 20px 0 0; padding: 8px 14px calc(16px + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -10px 30px rgba(0,0,0,.18);
+    }
+    .sheet .grab { width: 42px; height: 4px; border-radius: 999px; background: var(--border); margin: 4px auto 12px; }
+    .sheet h4 { margin: 0 0 6px; font-size: 14px; color: var(--muted); font-weight: 700; }
+    .sheet-item {
+      display: flex; align-items: center; gap: 12px; width: 100%; text-align: right;
+      background: none; border: 0; padding: 14px 8px; border-radius: 12px;
+      font: 600 15px 'Tajawal', sans-serif; color: var(--fg); cursor: pointer;
+    }
+    .sheet-item svg { width: 22px; height: 22px; color: var(--accent); flex: none; }
+    .sheet-item:active { background: var(--surface-2); }
+    .sheet-item + .sheet-item { border-top: 1px solid var(--border); }
+  }
+</style></head><body>
 <title>Shiko Academy</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#AD1731">
@@ -460,6 +500,55 @@
       <div class="note err" id="errNote" hidden><span>⚠️</span><span id="errText"></span></div>
     </div>
     <button class="link-btn" id="resetApi" type="button">قفل البوابة</button>
+
+    <!-- شريط التنقل السفلي (موبايل) -->
+    <nav class="bottom-nav" aria-label="التنقل">
+      <button class="bnav-item" id="bnOverview" type="button" aria-selected="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6.5 8 6.5v8a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>
+        <span>نظرة عامة</span>
+      </button>
+      <button class="bnav-item" id="bnPlayer" type="button" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3.4"/><path d="M4 20c0-3.3 2.7-5.6 6-5.6 1.4 0 2.6.4 3.6 1.1"/><path d="M18 13.5v6M15 16.5h6"/></svg>
+        <span>لاعب جديد</span>
+      </button>
+      <button class="bnav-item" id="bnAttendance" type="button" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="16" rx="3.5"/><path d="M8 12.5l2.6 2.6L16 9.7"/></svg>
+        <span>حضور</span>
+      </button>
+      <button class="bnav-item" id="bnPayments" type="button" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10.5h18"/><circle cx="17" cy="14.8" r="1.2" fill="currentColor" stroke="none"/></svg>
+        <span>الدفعات</span>
+      </button>
+      <button class="bnav-item" id="bnMore" type="button" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></svg>
+        <span>المزيد</span>
+      </button>
+    </nav>
+
+    <div class="sheet-wrap" id="moreSheet" hidden>
+      <div class="sheet-backdrop" id="moreBackdrop"></div>
+      <div class="sheet" role="dialog" aria-modal="true" aria-label="المزيد">
+        <div class="grab"></div>
+        <h4>المزيد</h4>
+        <button class="sheet-item" id="smBroadcast" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5a1.5 1.5 0 0 0 1.5 1.5H8l7 4V5.5l-7 4H5.5A1.5 1.5 0 0 0 4 11z"/><path d="M18 9.2a4 4 0 0 1 0 5.6"/></svg>
+          <span>بث للأولياء</span>
+        </button>
+        <button class="sheet-item" id="smReport" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M8.5 16v-3M12 16V9M15.5 16v-5"/></svg>
+          <span>تقرير شهري</span>
+        </button>
+        <button class="sheet-item" id="smLog" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg>
+          <span>سجل العمليات</span>
+        </button>
+        <button class="sheet-item" id="smLock" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="9.5" rx="3"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>
+          <span>قفل البوابة</span>
+        </button>
+      </div>
+    </div>
+
   </div>
 </div>
 
@@ -563,10 +652,38 @@
     if (which === 'log') loadLog();
     if (which === 'player') loadAcademies();
     if (which === 'payments' || which === 'attendance') ensurePlayersLoaded();
+    syncBottomNav(which);
   }
   Object.keys(tabs).forEach(function (key) {
     tabs[key].btn.addEventListener('click', function () { selectTab(key); });
   });
+
+  /* ---------- ربط شريط التنقل السفلي (موبايل) ---------- */
+  var bnavMap = { overview: 'bnOverview', player: 'bnPlayer', attendance: 'bnAttendance', payments: 'bnPayments' };
+  var moreSheet = document.getElementById('moreSheet');
+  function syncBottomNav(which) {
+    Object.keys(bnavMap).forEach(function (k) {
+      var el = document.getElementById(bnavMap[k]);
+      if (el) el.setAttribute('aria-selected', String(k === which));
+    });
+    var more = document.getElementById('bnMore');
+    if (more) more.setAttribute('aria-selected', String(which === 'broadcast' || which === 'report' || which === 'log'));
+  }
+  function openSheet(v) { if (moreSheet) moreSheet.hidden = !v; }
+  Object.keys(bnavMap).forEach(function (k) {
+    var el = document.getElementById(bnavMap[k]);
+    if (el) el.addEventListener('click', function () { openSheet(false); selectTab(k); });
+  });
+  var bnMore = document.getElementById('bnMore');
+  if (bnMore) bnMore.addEventListener('click', function () { openSheet(moreSheet.hidden); });
+  var moreBackdrop = document.getElementById('moreBackdrop');
+  if (moreBackdrop) moreBackdrop.addEventListener('click', function () { openSheet(false); });
+  [['smBroadcast', 'broadcast'], ['smReport', 'report'], ['smLog', 'log']].forEach(function (pair) {
+    var el = document.getElementById(pair[0]);
+    if (el) el.addEventListener('click', function () { openSheet(false); selectTab(pair[1]); });
+  });
+  var smLock = document.getElementById('smLock');
+  if (smLock) smLock.addEventListener('click', function () { openSheet(false); document.getElementById('resetApi').click(); });
 
   // تاريخ اليوم كقيمة افتراضية
   var today = new Date().toISOString().slice(0, 10);
