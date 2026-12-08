@@ -1,43 +1,4 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
-  /* ---------- شريط التنقل السفلي (موبايل) ---------- */
-  .bottom-nav { display: none; }
-  .sheet-wrap { display: none; }
-  @media (max-width: 700px) {
-    .tabs { display: none; }
-    .wrap { padding-bottom: 92px; }
-    .brand { margin-bottom: 14px; }
-    .bottom-nav {
-      display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
-      background: var(--surface); border-top: 1px solid var(--border);
-      padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
-      box-shadow: 0 -6px 18px rgba(27,26,24,.07);
-    }
-    .bnav-item {
-      flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px;
-      background: none; border: 0; padding: 7px 2px; border-radius: 12px;
-      font: 600 11.5px/1 'Tajawal', sans-serif; color: var(--muted); cursor: pointer;
-    }
-    .bnav-item svg { width: 22px; height: 22px; }
-    .bnav-item[aria-selected="true"] { color: var(--accent); background: rgba(173,23,49,.08); }
-    .sheet-wrap { display: block; position: fixed; inset: 0; z-index: 80; }
-    .sheet-wrap[hidden] { display: none !important; }
-    .sheet-backdrop { position: absolute; inset: 0; background: rgba(20,18,16,.42); }
-    .sheet {
-      position: absolute; left: 0; right: 0; bottom: 0; background: var(--surface);
-      border-radius: 20px 20px 0 0; padding: 8px 14px calc(16px + env(safe-area-inset-bottom, 0px));
-      box-shadow: 0 -10px 30px rgba(0,0,0,.18);
-    }
-    .sheet .grab { width: 42px; height: 4px; border-radius: 999px; background: var(--border); margin: 4px auto 12px; }
-    .sheet h4 { margin: 0 0 6px; font-size: 14px; color: var(--muted); font-weight: 700; }
-    .sheet-item {
-      display: flex; align-items: center; gap: 12px; width: 100%; text-align: right;
-      background: none; border: 0; padding: 14px 8px; border-radius: 12px;
-      font: 600 15px 'Tajawal', sans-serif; color: var(--fg); cursor: pointer;
-    }
-    .sheet-item svg { width: 22px; height: 22px; color: var(--accent); flex: none; }
-    .sheet-item:active { background: var(--surface-2); }
-    .sheet-item + .sheet-item { border-top: 1px solid var(--border); }
-  }
 </style></head><body>
 <title>Shiko Academy</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -240,6 +201,45 @@
   .due-row button:disabled { opacity: .5; }
 
   .log-meta { font-size: 11.5px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+  /* ---------- شريط التنقل السفلي (موبايل) ---------- */
+  .bottom-nav { display: none; }
+  .sheet-wrap { display: none; }
+  @media (max-width: 700px) {
+    .tabs { display: none; }
+    .wrap { padding-bottom: 92px; }
+    .brand { margin-bottom: 14px; }
+    .bottom-nav {
+      display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+      background: var(--surface); border-top: 1px solid var(--border);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -6px 18px rgba(27,26,24,.07);
+    }
+    .bnav-item {
+      flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px;
+      background: none; border: 0; padding: 7px 2px; border-radius: 12px;
+      font: 600 11.5px/1 'Tajawal', sans-serif; color: var(--muted); cursor: pointer;
+    }
+    .bnav-item svg { width: 22px; height: 22px; }
+    .bnav-item[aria-selected="true"] { color: var(--accent); background: rgba(173,23,49,.08); }
+    .sheet-wrap { display: block; position: fixed; inset: 0; z-index: 80; }
+    .sheet-wrap[hidden] { display: none !important; }
+    .sheet-backdrop { position: absolute; inset: 0; background: rgba(20,18,16,.42); }
+    .sheet {
+      position: absolute; left: 0; right: 0; bottom: 0; background: var(--surface);
+      border-radius: 20px 20px 0 0; padding: 8px 14px calc(16px + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -10px 30px rgba(0,0,0,.18);
+    }
+    .sheet .grab { width: 42px; height: 4px; border-radius: 999px; background: var(--border); margin: 4px auto 12px; }
+    .sheet h4 { margin: 0 0 6px; font-size: 14px; color: var(--muted); font-weight: 700; }
+    .sheet-item {
+      display: flex; align-items: center; gap: 12px; width: 100%; text-align: right;
+      background: none; border: 0; padding: 14px 8px; border-radius: 12px;
+      font: 600 15px 'Tajawal', sans-serif; color: var(--fg); cursor: pointer;
+    }
+    .sheet-item svg { width: 22px; height: 22px; color: var(--accent); flex: none; }
+    .sheet-item:active { background: var(--surface-2); }
+    .sheet-item + .sheet-item { border-top: 1px solid var(--border); }
+  }
 </style>
 
 <div class="wrap">
