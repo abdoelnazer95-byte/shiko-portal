@@ -996,7 +996,12 @@
     var category = adbCategory.value;
     var academy = document.getElementById('adb_academy').value;
     if (!academy) { showErr('اختر الفرع أولاً.'); return; }
-    if (!window.confirm('هيتم إضافة نفس المستحق لكل لاعبي "' + academy + '". تأكيد؟')) return;
+    if (!    var adbAmount = Number(document.getElementById('adb_amount').value) || 0;
+    var adbBranch = (branchesData || []).filter(function (x) { return x.academy === academy; })[0];
+    var adbCount = adbBranch ? adbBranch.totalPlayers : 0;
+    if (!adbCount) { showErr('مفيش لاعيبة مسجلين في "' + academy + '" — مفيش حد يتحطله المستحق.'); return; }
+    var adbCatText = adbCategory.options[adbCategory.selectedIndex].text;
+    if (!window.confirm('هيتم إضافة "' + adbCatText + '" لـ ' + adbCount + ' لاعب في "' + academy + '"\nبمبلغ ' + fmtMoney(adbAmount) + ' لكل لاعب — الإجمالي ' + fmtMoney(adbCount * adbAmount) + '.\n\nتأكيد؟')) return;
     var payload = { type: 'addDueBulk', category: category, academy: academy, amount: document.getElementById('adb_amount').value };
     if (category === 'subscription') payload.period = adbDate.value + '-01';
     else payload.dueDate = adbDate.value;
