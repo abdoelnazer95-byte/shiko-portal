@@ -346,7 +346,13 @@
       <form id="playerForm" hidden>
         <div class="field"><label for="p_name">اسم اللاعب</label><input id="p_name" required></div>
         <div class="field"><label for="p_academy">الأكاديمية / الفرع</label>
-          <select id="p_academy" required><option value="">اختر الفرع</option></select></div>
+          <select id="p_academy" required><option value="">اختر الفرع</option></select>
+          <button type="button" class="link-btn" id="p_addBranchBtn" style="font-size:13px;margin-top:6px;">+ إضافة فرع جديد</button>
+          <div id="p_addBranchBox" hidden style="margin-top:8px;">
+            <input id="p_newBranch" placeholder="اسم الفرع الجديد" autocomplete="off">
+            <button type="button" class="submit secondary" id="p_addBranchSave" style="margin-top:8px;">إضافة الفرع</button>
+          </div>
+        </div>
         <div class="field">
           <label for="p_belt">الحزام / المستوى</label>
           <select id="p_belt" required>
@@ -701,20 +707,53 @@
       .then(function (r) { return r.json(); })
       .then(function (data) {
         academiesData = Array.isArray(data) ? data : [];
-        var optionsHtml = !academiesData.length
-          ? '<option value="">لا يوجد فروع معرّفة — أضف شيت "الفروع"</option>'
-          : '<option value="">اختر الفرع</option>' + academiesData.map(function (a) {
-              return '<option value="' + escapeHtml(a) + '">' + escapeHtml(a) + '</option>';
-            }).join('');
-        academySelects.forEach(function (sel) {
-          var current = sel.value;
-          sel.innerHTML = optionsHtml;
-          if (current) sel.value = current;
-        });
+        renderAcademyOptions();
         return academiesData;
       })
       .catch(function () { return academiesData || []; });
   }
+
+  function renderAcademyOptions() {
+    var list = academiesData || [];
+    var optionsHtml = !list.length
+      ? '<option value="">لا يوجد فروع معرّفة — أضف شيت "الفروع"</option>'
+      : '<option value="">اختر الفرع</option>' + list.map(function (a) {
+          return '<option value="' + escapeHtml(a) + '">' + escapeHtml(a) + '</option>';
+        }).join('');
+    academySelects.forEach(function (sel) {
+      var current = sel.value;
+      sel.innerHTML = optionsHtml;
+      if (current) sel.value = current;
+    });
+  }
+
+  /* ---------- إضافة فرع جديد ---------- */
+  var addBranchBtn = document.getElementById('p_addBranchBtn');
+  var addBranchBox = document.getElementById('p_addBranchBox');
+  var newBranchInput = document.getElementById('p_newBranch');
+  var addBranchSave = document.getElementById('p_addBranchSave');
+  function normBranch(x) { return String(x || '').replace(/\s+/g, ' ').trim().toLowerCase(); }
+  addBranchBtn.addEventListener('click', function () {
+    addBranchBox.hidden = !addBranchBox.hidden;
+    if (!addBranchBox.hidden) newBranchInput.focus();
+  });
+  addBranchSave.addEventListener('click', function () {
+    hideNotes();
+    var name = newBranchInput.value.replace(/\s+/g, ' ').trim();
+    if (!name) { showErr('اكتب اسم الفرع الأول.'); return; }
+    var dup = (academiesData || []).filter(function (a) { return normBranch(a) === normBranch(name); })[0];
+    if (dup) { showErr('الفرع "' + dup + '" موجود بالفعل في القايمة.'); return; }
+    post({ type: 'addAcademy', name: name }, addBranchSave, function (data) {
+      if (data && Array.isArray(data.academies)) academiesData = data.academies;
+      else academiesData = (academiesData || []).concat([name]);
+      renderAcademyOptions();
+      if (p_academy) p_academy.value = name;
+      newBranchInput.value = '';
+      addBranchBox.hidden = true;
+      showOk('تمت إضافة الفرع "' + name + '" وظهر في القايمة.');
+      loadBranches(true);
+    });
+  });
 
   /* ---------- تسجيل لاعب جديد ---------- */
   document.getElementById('playerForm').addEventListener('submit', function (e) {
