@@ -355,6 +355,7 @@
           <button type="button" class="link-btn" id="p_addBranchBtn" style="font-size:13px;margin-top:6px;">+ إضافة فرع جديد</button>
           <div id="p_addBranchBox" hidden style="margin-top:8px;">
             <input id="p_newBranch" placeholder="اسم الفرع الجديد" autocomplete="off">
+            <input id="p_newBranchPrice" type="number" min="0" step="1" inputmode="numeric" placeholder="سعر الاشتراك الافتراضي للفرع (جنيه) - اختياري" style="margin-top:8px;">
             <button type="button" class="submit secondary" id="p_addBranchSave" style="margin-top:8px;">إضافة الفرع</button>
           </div>
         </div>
@@ -369,6 +370,7 @@
         <div class="field"><label for="p_parent">اسم ولي الأمر</label><input id="p_parent" required></div>
         <div class="field"><label for="p_phone">رقم واتساب ولي الأمر (ابدأ بـ 20 بدل الصفر)</label>
           <input id="p_phone" inputmode="numeric" placeholder="201012345678" required></div>
+        <div class="field"><label for="p_price">سعر اشتراك اللاعب (جنيه) - اختياري</label><input id="p_price" type="number" min="0" step="1" inputmode="numeric" placeholder="لو سبته فاضي ياخد سعر الفرع"></div>
         <div class="field"><label for="p_date">تاريخ الالتحاق</label><input id="p_date" type="date" required></div>
         <button class="submit" type="submit" id="p_submit">تسجيل اللاعب</button>
       </form>
@@ -432,7 +434,7 @@
               <input id="gen_amount" type="number" min="0" step="1" value="200" required>
             </div>
             <div class="note" style="margin-top:0;">
-              <span>ℹ️</span><span>سعر كل لاعب بيتاخد من آخر اشتراك مسجل له. اللي مفيش له سعر مسجل بيتحسب بالمبلغ الافتراضي. واللاعب اللي عنده اشتراك لنفس الشهر بيتخطى، ومفيش صف بيتكرر.</span>
+              <span>ℹ️</span><span>سعر كل لاعب بيتاخد من سعر اشتراكه الخاص، وإن مفيش فمن سعر فرعه الافتراضي، وإن مفيش فمن المبلغ الافتراضي هنا.</span>
             </div>
             <button class="submit" type="submit" id="gen_submit" style="margin-top:14px;">توليد المستحقات</button>
           </form>
@@ -781,14 +783,16 @@
     if (!name) { showErr('اكتب اسم الفرع الأول.'); return; }
     var dup = (academiesData || []).filter(function (a) { return normBranch(a) === normBranch(name); })[0];
     if (dup) { showErr('الفرع "' + dup + '" موجود بالفعل في القايمة.'); return; }
-    post({ type: 'addAcademy', name: name }, addBranchSave, function (data) {
+    var bPrice = Number(document.getElementById('p_newBranchPrice').value) || 0;
+    post({ type: 'addAcademy', name: name, subscriptionPrice: bPrice > 0 ? bPrice : '' }, addBranchSave, function (data) {
       if (data && Array.isArray(data.academies)) academiesData = data.academies;
       else academiesData = (academiesData || []).concat([name]);
       renderAcademyOptions();
       if (p_academy) p_academy.value = name;
       newBranchInput.value = '';
+      document.getElementById('p_newBranchPrice').value = '';
       addBranchBox.hidden = true;
-      showOk('تمت إضافة الفرع "' + name + '" وظهر في القايمة.');
+      showOk('تمت إضافة الفرع "' + name + '" وظهر في القايمة' + (bPrice > 0 ? (' بسعر اشتراك افتراضي ' + bPrice + ' جنيه.') : '.'));
       loadBranches(true);
     });
   });
@@ -804,7 +808,8 @@
       belt: document.getElementById('p_belt').value,
       parentName: document.getElementById('p_parent').value.trim(),
       parentPhone: document.getElementById('p_phone').value.trim(),
-      joinDate: document.getElementById('p_date').value
+      joinDate: document.getElementById('p_date').value,
+      subscriptionPrice: Number(document.getElementById('p_price').value) > 0 ? Number(document.getElementById('p_price').value) : ''
     };
     post(payload, document.getElementById('p_submit'), function (data) {
       showOk('تم تسجيل اللاعب "' + payload.name + '" بنجاح.');
@@ -1102,30 +1107,25 @@
     Promise.all([
       ensurePlayersLoaded(true),
       fetch(apiUrl + '?key=' + encodeURIComponent(portalKey) + '&action=monthDues&month=' + encodeURIComponent(month)).then(function (r) { return r.json(); }),
-      fetch(apiUrl + '?key=' + encodeURIComponent(portalKey) + '&action=dueMonths').then(function (r) { return r.json(); })
+      fetch(apiUrl + '?key=' + encodeURIComponent(portalKey) + '&action=branchPrices').then(function (r) { return r.json(); })
     ]).then(function (res) {
       var players = res[0] || [];
       var existing = {};
       ((res[1] && res[1].rows) || []).forEach(function (d) { existing[d.playerId] = true; });
-      var otherMonths = (res[2] || []).map(function (m) { return m.key; }).filter(function (k) { return k !== month; }).sort();
-      var prevMonth = otherMonths.length ? otherMonths[otherMonths.length - 1] : '';
-      var priceReq = prevMonth
-        ? fetch(apiUrl + '?key=' + encodeURIComponent(portalKey) + '&action=monthDues&month=' + encodeURIComponent(prevMonth)).then(function (r) { return r.json(); })
-        : Promise.resolve(null);
-      return priceReq.then(function (prev) {
-        var known = {};
-        ((prev && prev.rows) || []).forEach(function (d) {
-          var amt = Number(d.amount) || 0;
-          if (!known[d.playerId] && amt > 0) known[d.playerId] = amt;
-        });
-        var targets = players.filter(function (p) { return scope === 'all' || p.academy === scope; });
-        var skipped = 0, plan = [], registeredCount = 0, defaultCount = 0, total = 0;
-        targets.forEach(function (p) {
-          if (existing[p.id]) { skipped++; return; }
-          var amt = known[p.id];
-          if (amt && amt > 0) { plan.push({ p: p, amount: amt }); registeredCount++; total += amt; }
-          else { plan.push({ p: p, amount: defAmount }); defaultCount++; total += defAmount; }
-        });
+      var bp = {};
+      (res[2] || []).forEach(function (b) { var pr = Number(b.subscriptionPrice) || 0; if (pr > 0) bp[normBranch(b.academy)] = pr; });
+      var targets = players.filter(function (p) { return scope === 'all' || p.academy === scope; });
+      var skipped = 0, plan = [], total = 0;
+      var cnt = { player: 0, branch: 0, def: 0 }, sum = { player: 0, branch: 0, def: 0 };
+      targets.forEach(function (p) {
+        if (existing[p.id]) { skipped++; return; }
+        var own = Number(p.subscriptionPrice) || 0, br = bp[normBranch(p.academy)] || 0, src, amt;
+        if (own > 0) { src = 'player'; amt = own; }
+        else if (br > 0) { src = 'branch'; amt = br; }
+        else { src = 'def'; amt = defAmount; }
+        plan.push({ p: p, amount: amt }); cnt[src]++; sum[src] += amt; total += amt;
+      });
+      return Promise.resolve().then(function () {
         if (!plan.length) {
           btn.disabled = false; btn.textContent = 'توليد المستحقات';
           showErr('كل اللاعبين في النطاق عندهم مستحق لشهر "' + monthLabelUI(month) + '" بالفعل — مفيش حاجة اتضافت.');
@@ -1133,8 +1133,9 @@
         }
         var scopeText = scope === 'all' ? 'كل الأكاديمية' : ('فرع "' + scope + '"');
         var msg = 'هيتم توليد "اشتراك شهري" لشهر "' + monthLabelUI(month) + '" لـ ' + plan.length + ' لاعب في ' + scopeText + '.' +
-          '\n- ' + registeredCount + ' لاعب بسعر اشتراكهم المسجل' + (prevMonth ? (' (من ' + monthLabelUI(prevMonth) + ')') : '') + '.' +
-          '\n- ' + defaultCount + ' لاعب بالمبلغ الافتراضي ' + fmtMoney(defAmount) + '.' +
+          '\n- ' + cnt.player + ' لاعب بسعر اشتراكه الخاص' + (cnt.player ? (' (' + fmtMoney(sum.player) + ')') : '') + '.' +
+          '\n- ' + cnt.branch + ' لاعب بسعر فرعه الافتراضي' + (cnt.branch ? (' (' + fmtMoney(sum.branch) + ')') : '') + '.' +
+          '\n- ' + cnt.def + ' لاعب بالمبلغ الافتراضي ' + fmtMoney(defAmount) + (cnt.def ? (' (' + fmtMoney(sum.def) + ')') : '') + '.' +
           '\nالإجمالي ' + fmtMoney(total) + '.' +
           (skipped ? ('\nهيتخطى ' + skipped + ' لاعب عندهم مستحق بالفعل لنفس الشهر.') : '') +
           '\nتأكيد؟';
