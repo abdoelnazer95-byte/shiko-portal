@@ -436,6 +436,11 @@
             <div class="note" style="margin-top:0;">
               <span>ℹ️</span><span>سعر كل لاعب بيتاخد من سعر اشتراكه الخاص، وإن مفيش فمن سعر فرعه الافتراضي، وإن مفيش فمن المبلغ الافتراضي هنا.</span>
             </div>
+            <div class="field" style="margin-top:10px;">
+              <label>اللاعبين (شيل العلامة عن اللي وقف)</label>
+              <div id="gen_summary" class="due-meta" style="font-size:12.5px;margin-bottom:6px;"></div>
+              <div id="gen_list" class="due-list"></div>
+            </div>
             <button class="submit" type="submit" id="gen_submit" style="margin-top:14px;">توليد المستحقات</button>
           </form>
           <button class="submit secondary" id="mp_load" type="button">عرض المستحقات</button>
@@ -1094,77 +1099,129 @@
       if (!genMonth.value) genMonth.value = monthKeyNow();
     }
   });
+  var genRows = [];
+  var genList = document.getElementById('gen_list');
+  var genSummary = document.getElementById('gen_summary');
+  var genReq = 0;
+  function genCalc() {
+    var sel = 0, total = 0, unchecked = 0, skipped = 0;
+    genRows.forEach(function (r) {
+      if (r.existing) { skipped++; return; }
+      if (r.checked) { sel++; total += r.amount; } else unchecked++;
+    });
+    return { sel: sel, total: total, unchecked: unchecked, skipped: skipped };
+  }
+  function genRenderSummary() {
+    var c = genCalc();
+    genSummary.textContent = 'المحدد: ' + c.sel + ' لاعب — الإجمالي ' + fmtMoney(c.total) +
+      (c.unchecked ? (' — غير محدد: ' + c.unchecked) : '') + (c.skipped ? (' — عندهم مستحق بالفعل: ' + c.skipped) : '');
+  }
+  function genRender() {
+    if (!genRows.length) { genList.innerHTML = '<div class="bc-empty">مفيش لاعبين في النطاق ده.</div>'; genRenderSummary(); return; }
+    genList.innerHTML = genRows.map(function (r, i) {
+      var srcTxt = r.src === 'player' ? 'سعر اللاعب' : (r.src === 'branch' ? 'سعر الفرع' : 'المبلغ الافتراضي');
+      return '<label class="due-row" style="cursor:' + (r.existing ? 'default' : 'pointer') + ';' + (r.existing ? 'opacity:.55;' : '') + '">' +
+        '<input type="checkbox" data-i="' + i + '" style="width:22px;height:22px;flex:none;margin-inline-end:10px;"' + (r.checked && !r.existing ? ' checked' : '') + (r.existing ? ' disabled' : '') + '>' +
+        '<span class="info" style="flex:1;"><span class="due-label">' + escapeHtml(r.p.name) + '</span>' +
+        '<span class="due-meta" style="display:block;">' + escapeHtml(r.p.academy || '') + (r.existing ? ' — عنده مستحق بالفعل لنفس الشهر' : ' — ' + srcTxt) + '</span></span>' +
+        '<span style="font-weight:700;white-space:nowrap;">' + (r.existing ? '—' : fmtMoney(r.amount)) + '</span></label>';
+    }).join('');
+    genRenderSummary();
+  }
+  genList.addEventListener('change', function (e) {
+    var cb = e.target;
+    if (!cb || cb.type !== 'checkbox') return;
+    var r = genRows[Number(cb.getAttribute('data-i'))];
+    if (r) r.checked = cb.checked;
+    genRenderSummary();
+  });
+  function genLoad() {
+    var month = genMonth.value, scope = genScope.value;
+    var defAmount = Number(document.getElementById('gen_amount').value) || 0;
+    if (!month) { genRows = []; genList.innerHTML = '<div class="bc-empty">اختر الشهر الأول.</div>'; genSummary.textContent = ''; return Promise.resolve(); }
+    var my = ++genReq;
+    genList.innerHTML = '<div class="bc-empty">جاري التحميل...</div>';
+    return Promise.all([
+      ensurePlayersLoaded(true),
+      fetch(apiUrl + '?key=' + encodeURIComponent(portalKey) + '&action=monthDues&month=' + encodeURIComponent(month)).then(function (r) { return r.json(); }),
+      fetch(apiUrl + '?key=' + encodeURIComponent(portalKey) + '&action=branchPrices').then(function (r) { return r.json(); })
+    ]).then(function (res) {
+      if (my !== genReq) return;
+      var players = res[0] || [], existing = {}, bp = {};
+      ((res[1] && res[1].rows) || []).forEach(function (d) { existing[d.playerId] = true; });
+      (res[2] || []).forEach(function (b) { var pr = Number(b.subscriptionPrice) || 0; if (pr > 0) bp[normBranch(b.academy)] = pr; });
+      var keep = {};
+      genRows.forEach(function (r) { keep[r.p.id] = r.checked; });
+      genRows = players.filter(function (p) { return scope === 'all' || p.academy === scope; }).map(function (p) {
+        var own = Number(p.subscriptionPrice) || 0, br = bp[normBranch(p.academy)] || 0, src, amt;
+        if (own > 0) { src = 'player'; amt = own; } else if (br > 0) { src = 'branch'; amt = br; } else { src = 'def'; amt = defAmount; }
+        return { p: p, amount: amt, src: src, existing: !!existing[p.id], checked: keep.hasOwnProperty(p.id) ? keep[p.id] : true };
+      });
+      genRender();
+    }).catch(function () {
+      if (my === genReq) { genList.innerHTML = '<div class="bc-empty">تعذر تحميل اللاعبين.</div>'; }
+    });
+  }
+  genMonth.addEventListener('change', function () { genRows = []; genLoad(); });
+  genScope.addEventListener('change', function () { genRows = []; genLoad(); });
+  document.getElementById('gen_amount').addEventListener('change', genLoad);
+  genOpen.addEventListener('click', function () { if (!genForm.hidden) genLoad(); });
+
   genForm.addEventListener('submit', function (e) {
     e.preventDefault();
     hideNotes();
     var month = genMonth.value;
     var defAmount = Number(document.getElementById('gen_amount').value) || 0;
-    var scope = genScope.value;
     var btn = document.getElementById('gen_submit');
     if (!month) { showErr('اختر الشهر أولاً.'); return; }
     if (defAmount <= 0) { showErr('اكتب مبلغ افتراضي أكبر من صفر.'); return; }
     btn.disabled = true; btn.textContent = 'جاري التحقق...';
-    Promise.all([
-      ensurePlayersLoaded(true),
-      fetch(apiUrl + '?key=' + encodeURIComponent(portalKey) + '&action=monthDues&month=' + encodeURIComponent(month)).then(function (r) { return r.json(); }),
-      fetch(apiUrl + '?key=' + encodeURIComponent(portalKey) + '&action=branchPrices').then(function (r) { return r.json(); })
-    ]).then(function (res) {
-      var players = res[0] || [];
-      var existing = {};
-      ((res[1] && res[1].rows) || []).forEach(function (d) { existing[d.playerId] = true; });
-      var bp = {};
-      (res[2] || []).forEach(function (b) { var pr = Number(b.subscriptionPrice) || 0; if (pr > 0) bp[normBranch(b.academy)] = pr; });
-      var targets = players.filter(function (p) { return scope === 'all' || p.academy === scope; });
-      var skipped = 0, plan = [], total = 0;
-      var cnt = { player: 0, branch: 0, def: 0 }, sum = { player: 0, branch: 0, def: 0 };
-      targets.forEach(function (p) {
-        if (existing[p.id]) { skipped++; return; }
-        var own = Number(p.subscriptionPrice) || 0, br = bp[normBranch(p.academy)] || 0, src, amt;
-        if (own > 0) { src = 'player'; amt = own; }
-        else if (br > 0) { src = 'branch'; amt = br; }
-        else { src = 'def'; amt = defAmount; }
-        plan.push({ p: p, amount: amt }); cnt[src]++; sum[src] += amt; total += amt;
-      });
-      return Promise.resolve().then(function () {
-        if (!plan.length) {
+    var snapshot = {};
+    genRows.forEach(function (r) { snapshot[r.p.id] = r.checked; });
+    genLoad().then(function () {
+      genRows.forEach(function (r) { if (snapshot.hasOwnProperty(r.p.id)) r.checked = snapshot[r.p.id]; });
+      genRender();
+      var c = genCalc();
+      var plan = genRows.filter(function (r) { return !r.existing && r.checked; });
+      if (!plan.length) {
+        btn.disabled = false; btn.textContent = 'توليد المستحقات';
+        showErr('مفيش لاعب محدد يتولّد له مستحق لشهر "' + monthLabelUI(month) + '".');
+        return;
+      }
+      var scope = genScope.value;
+      var scopeText = scope === 'all' ? 'كل الأكاديمية' : ('فرع "' + scope + '"');
+      var msg = 'هيتم توليد "اشتراك شهري" لشهر "' + monthLabelUI(month) + '" في ' + scopeText + '.' +
+        '\n- المحدد: ' + c.sel + ' لاعب.' +
+        '\n- الإجمالي: ' + fmtMoney(c.total) + '.' +
+        '\n- متخطى لأن عندهم مستحق بالفعل: ' + c.skipped + ' لاعب.' +
+        '\n- غير محدد (واقفين): ' + c.unchecked + ' لاعب.' +
+        '\nتأكيد؟';
+      if (!window.confirm(msg)) { btn.disabled = false; btn.textContent = 'توليد المستحقات'; return; }
+      var created = 0, failed = 0, i = 0;
+      btn.textContent = 'جاري التوليد...';
+      function next() {
+        if (i >= plan.length) {
           btn.disabled = false; btn.textContent = 'توليد المستحقات';
-          showErr('كل اللاعبين في النطاق عندهم مستحق لشهر "' + monthLabelUI(month) + '" بالفعل — مفيش حاجة اتضافت.');
+          showOk('تم إضافة ' + created + ' مستحق لشهر "' + monthLabelUI(month) + '"' + (c.skipped ? ('، وتم تخطي ' + c.skipped + ' لاعب عندهم مستحق بالفعل') : '') + (c.unchecked ? ('، و' + c.unchecked + ' لاعب غير محددين') : '') + (failed ? ('، وتعذر ' + failed + ' لاعب') : '') + '.');
+          genForm.hidden = true;
+          if (mpMonth) { mpMonth.value = month; }
+          loadMonthBar(); loadOverview(); loadOverviewMonthBar();
           return;
         }
-        var scopeText = scope === 'all' ? 'كل الأكاديمية' : ('فرع "' + scope + '"');
-        var msg = 'هيتم توليد "اشتراك شهري" لشهر "' + monthLabelUI(month) + '" لـ ' + plan.length + ' لاعب في ' + scopeText + '.' +
-          '\n- ' + cnt.player + ' لاعب بسعر اشتراكه الخاص' + (cnt.player ? (' (' + fmtMoney(sum.player) + ')') : '') + '.' +
-          '\n- ' + cnt.branch + ' لاعب بسعر فرعه الافتراضي' + (cnt.branch ? (' (' + fmtMoney(sum.branch) + ')') : '') + '.' +
-          '\n- ' + cnt.def + ' لاعب بالمبلغ الافتراضي ' + fmtMoney(defAmount) + (cnt.def ? (' (' + fmtMoney(sum.def) + ')') : '') + '.' +
-          '\nالإجمالي ' + fmtMoney(total) + '.' +
-          (skipped ? ('\nهيتخطى ' + skipped + ' لاعب عندهم مستحق بالفعل لنفس الشهر.') : '') +
-          '\nتأكيد؟';
-        if (!window.confirm(msg)) { btn.disabled = false; btn.textContent = 'توليد المستحقات'; return; }
-        var created = 0, failed = 0, i = 0;
-        btn.textContent = 'جاري التوليد...';
-        function next() {
-          if (i >= plan.length) {
-            btn.disabled = false; btn.textContent = 'توليد المستحقات';
-            showOk('تم إضافة ' + created + ' مستحق لشهر "' + monthLabelUI(month) + '"' + (skipped ? ('، وتم تخطي ' + skipped + ' لاعب عندهم مستحق بالفعل') : '') + (failed ? ('، وتعذر ' + failed + ' لاعب') : '') + '.');
-            genForm.hidden = true;
-            if (mpMonth) { mpMonth.value = month; }
-            loadMonthBar(); loadOverview(); loadOverviewMonthBar();
-            return;
-          }
-          var item = plan[i++];
-          fetch(apiUrl, { method: 'POST', body: JSON.stringify(withKey({ type: 'addDue', category: 'subscription', playerId: item.p.id, amount: item.amount, period: month + '-01' })) })
-            .then(function (r) { return r.json(); })
-            .then(function (r2) { if (r2 && r2.status === 'ok') created++; else failed++; })
-            .catch(function () { failed++; })
-            .then(next);
-        }
-        next();
-      });
+        var item = plan[i++];
+        fetch(apiUrl, { method: 'POST', body: JSON.stringify(withKey({ type: 'addDue', category: 'subscription', playerId: item.p.id, amount: item.amount, period: month + '-01' })) })
+          .then(function (r) { return r.json(); })
+          .then(function (r2) { if (r2 && r2.status === 'ok') created++; else failed++; })
+          .catch(function () { failed++; })
+          .then(next);
+      }
+      next();
     }).catch(function () {
       btn.disabled = false; btn.textContent = 'توليد المستحقات';
       showErr('تعذر تحميل البيانات. حاول تاني.');
     });
   });
+
   /* ---------- توزيع الشهر على الفروع ---------- */
   var ovMonth = document.getElementById('ov_month');
   var ovSplit = document.getElementById('ov_branchSplit');
