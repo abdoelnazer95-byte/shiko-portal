@@ -996,7 +996,7 @@
     var category = adbCategory.value;
     var academy = document.getElementById('adb_academy').value;
     if (!academy) { showErr('اختر الفرع أولاً.'); return; }
-    if (!    var adbAmount = Number(document.getElementById('adb_amount').value) || 0;
+      var adbAmount = Number(document.getElementById('adb_amount').value) || 0;
     var adbBranch = (branchesData || []).filter(function (x) { return x.academy === academy; })[0];
     var adbCount = adbBranch ? adbBranch.totalPlayers : 0;
     if (!adbCount) { showErr('مفيش لاعيبة مسجلين في "' + academy + '" — مفيش حد يتحطله المستحق.'); return; }
