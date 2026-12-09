@@ -978,7 +978,7 @@
   var AR_MONTHS_UI = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
   function monthKeyNow() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2); }
   function monthLabelUI(key) {
-    var m = String(key || '').match(/^(\\d{4})-(\\d{2})$/);
+    var m = String(key || '').match(/^(\d{4})-(\d{2})$/);
     if (!m) return key || '';
     var i = Number(m[2]) - 1;
     return (AR_MONTHS_UI[i] || m[2]) + ' ' + m[1];
@@ -1120,7 +1120,7 @@
     var category = adbCategory.value;
     var academy = document.getElementById('adb_academy').value;
     if (!academy) { showErr('اختر الفرع أولاً.'); return; }
-      var adbAmount = Number(document.getElementById('adb_amount').value) || 0;
+    var adbAmount = Number(document.getElementById('adb_amount').value) || 0;
     var adbBranch = (branchesData || []).filter(function (x) { return x.academy === academy; })[0];
     var adbCount = adbBranch ? adbBranch.totalPlayers : 0;
     if (!adbCount) { showErr('مفيش لاعيبة مسجلين في "' + academy + '" — مفيش حد يتحطله المستحق.'); return; }
